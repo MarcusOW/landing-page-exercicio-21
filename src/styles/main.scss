@@ -1,0 +1,90 @@
+@use 'colors';
+@use 'hero';
+@use 'trailer';
+@use 'synopsis';
+@use 'info';
+@use 'footer';
+
+@font-face {
+    font-family: BEYND;
+    src: url(../../assets/fonts/BEYND.TTF);
+    font-weight: 400px;
+}
+
+@font-face {
+    font-family: Cormorant Garamond;
+    src: url(../../assets/fonts/CormorantGaramond-Regular.ttf);
+    font-weight: 400;
+}
+
+@mixin text($fontSize: 32px) {
+    font-size: $fontSize;
+    line-height: $fontSize + 10px;
+    color: colors.$corTexto;
+    font-family: Cormorant Garamond, sans-serif;
+
+    @media (max-width: 768px) {
+        font-size: 20px;
+    }
+}
+
+@mixin title($fontSize: 76px) {
+    @include text($fontSize);
+    letter-spacing: 5px;
+    font-weight: 400;
+    font-family: BEYND, sans-serif;
+    word-spacing: -60px;
+
+    @media (max-width: 768px) {
+        font-size: 40px;
+        word-spacing: -30px;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: BEYND, sans-serif;
+}
+
+body {
+    background-color: colors.$corDeFundoPrincipal;
+    @media (max-width: 768px) {
+        overflow-x: hidden;
+    }
+}
+
+.button {
+    display: flex;
+    width: 100%;
+    padding: 8px;
+    font-size: 80px;
+    align-items: center;
+    justify-content: center;
+    color: colors.$corTexto;
+    background-color: transparent;
+    border: 1px solid colors.$corDeFundoPrincipal;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: -3px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+        @media (max-width: 768px) {
+            font-size: 70px;
+        }
+
+    &:hover {
+        transform: scale(1.1);
+    }
+}
+
+.text {
+    @include text;
+}
+
+.title {
+    @include title;
+}

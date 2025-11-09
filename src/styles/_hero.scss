@@ -1,0 +1,51 @@
+@use 'colors';
+
+.hero {
+    padding: 5.6vw;
+    min-height: 100vh;
+    background-image: linear-gradient(to bottom, rgba(5, 12, 31, 0) 80%, #050c1f 100%), url(../images/corpse_bride_hero.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin-bottom: 80px;
+    -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+    
+    &__content {
+        max-width: 500px;
+
+        &__branding {
+            img {
+                max-width: 400px;
+                width: 100%;
+                height: auto;
+                margin: auto;
+                display: block;
+
+                @media (max-width: 768px) {
+                    max-width: 300px;
+                    margin: 12px auto 0;
+                }
+            }
+
+            a {
+                background-color: colors.$corTexto;
+            }
+        }
+
+        &__options {
+            display: flex;
+            margin-top: 260px;
+            justify-content: space-between;
+
+            @media (max-width: 768px) {
+                display: block;
+                margin-top: 150px;
+            }
+
+            .button {
+                word-spacing: -60px;
+                border: none;
+            }
+        }
+    }
+}
